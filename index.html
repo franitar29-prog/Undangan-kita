@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a373;
+            --cream: #fefae0;
+            --dark: #333;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            background-color: var(--cream);
+        }
+
+        /* 1. COVER / OVERLAY LAYER */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('image.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 9999;
+            transition: transform 1s ease-in-out;
+        }
+
+        #cover.open {
+            transform: translateY(-100%); /* Geser ke atas saat dibuka */
+        }
+
+        #cover h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-open {
+            padding: 12px 25px;
+            background-color: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn-open:hover {
+            background-color: #bc8a5f;
+            transform: scale(1.05);
+        }
+
+        /* 2. MAIN CONTENT (ISI) */
+        .main-content {
+            padding: 50px 20px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        .main-content.show {
+            opacity: 1;
+        }
+
+        .couple-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: var(--gold);
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            max-width: 600px;
+            margin: 40px auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .btn-maps {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cover">
+        <p>The Wedding of</p>
+        <h2>Anggi & Ida</h2>
+        <p>Kepada Yth:</p>
+        <h3 id="guest-name">Asrama Al-Faiz</h3>
+        <button class="btn-open" onclick="openInvitation()">Buka Undangan</button>
+    </div>
+
+    <div class="main-content" id="content">
+        <p>Assalamu'alaikum Wr. Wb.</p>
+        <p>Maha Suci Allah yang telah menciptakan mahluk-Nya berpasang-pasangan.</p>
+        
+        <div class="couple-name">Anggi franitar</div>
+        <p>&</p>
+        <div class="couple-name">Siti nur hidayah</div>
+
+        <div class="card">
+            <h3>Waktu & Lokasi</h3>
+            <p><strong>Sabtu, 29 Juni 2030</strong></p>
+            <p>09.00 - 11.00 WIB (Akad)<br>12.00 - Selesai (Resepsi)</p>
+            <p><em>Gedung Pernikahan<br>Jl. Desa.Rejosari</em></p>
+            <a href="#" class="btn-maps">Buka Google Maps</a>
+        </div>
+
+        <p>Terima kasih atas kehadiran dan doa restu Anda.</p>
+        <footer style="margin-top: 50px; color: #888;">© 2030 Anggi & Ida</footer>
+    </div>
+
+    <script>
+        function openInvitation() {
+            // Menghilangkan cover dengan animasi ke atas
+            document.getElementById('cover').classList.add('open');
+            
+            // Memunculkan konten utama
+            document.getElementById('content').classList.add('show');
+
+            // Opsional: Memutar musik saat tombol diklik (jika ada file audio)
+            // let audio = new Audio('musik-wedding.mp3');
+            // audio.play();
+        }
+
+        // Fitur Tambahan: Mengambil nama tamu dari URL (contoh: index.html?to=Budi)
+        const urlParams = new URLSearchParams(window.location.search);
+        const namaTamu = urlParams.get('to');
+        if (namaTamu) {
+            document.getElementById('guest-name').innerText = namaTamu;
+        }
+    </script>
+
+</body>
+</html>
